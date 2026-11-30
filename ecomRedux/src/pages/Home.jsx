@@ -2,7 +2,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import ShowTrending from "../components/ShowTrending";
 import { Link, useNavigate } from "react-router-dom";
-import cartContext from "../context/cartContext";
+
 import { cartAdd } from "../store/cartSlice";
 import { useDispatch, useSelector } from "react-redux";
 

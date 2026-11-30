@@ -1,7 +1,6 @@
 
 import React, { useContext } from "react";
 import { Link } from "react-router-dom";
-import cartContext from "../context/cartContext";
 import { useSelector } from "react-redux";
 
 const Navbar = () => {

@@ -2,12 +2,12 @@
 import React, { useContext, useEffect, useState } from "react";
 import ShowTrending from "../components/ShowTrending";
 import { Link, useNavigate } from "react-router-dom";
-import cartContext from "../context/cartContext";
+
 import InfiniteScroll from 'react-infinite-scroll-component';
 
 const HomeInfinite = () => {
 
-  let ctx = useContext(cartContext);  //{cartArr:[],cartAdd:fn }
+  // let ctx = useContext(cartContext);  //{cartArr:[],cartAdd:fn }
   console.log(ctx) //{cartArr:[], setcartArr:function}
 
   const [products, setProducts] = useState([]); // [{}, {},{},...195]

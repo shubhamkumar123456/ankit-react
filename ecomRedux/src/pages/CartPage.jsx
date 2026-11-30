@@ -1,5 +1,4 @@
-import React, { useContext } from 'react'
-import cartContext from '../context/cartContext'
+import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { incrementQuantity, removeItem } from '../store/cartSlice'
 
