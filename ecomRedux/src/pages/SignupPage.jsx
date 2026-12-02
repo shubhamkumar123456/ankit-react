@@ -2,14 +2,14 @@ import React from 'react'
 import { SignIn, SignUp } from '@clerk/clerk-react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify';
-
+import {useNavigate} from 'react-router-dom'
 
 const SignupPage = () => {
       const {register,handleSubmit,formState: { errors },} = useForm();
 
       let usersArr = JSON.parse(localStorage.getItem('DatabaseSignup'))  ||  [];
       console.log(usersArr)// [{}, {}, {}]
-
+      let navigate = useNavigate();
       // [
       //   {name:"ankit",email:"ankit@gmail.com"},
       //   {name:"shubham",email:"shubham@gmail.com"}
@@ -28,7 +28,9 @@ const SignupPage = () => {
             usersArr.push(data);
           console.log(usersArr);
           localStorage.setItem('DatabaseSignup', JSON.stringify(usersArr))
-          
+
+          navigate('/login')
+            toast.success('user register successfull')
           }
 
           

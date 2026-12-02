@@ -1,12 +1,15 @@
 
 import React, { useContext } from "react";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { logutUser } from "../store/userSlice";
 
 const Navbar = () => {
   // let ctx = useContext(cartContext);
   let ctx = useSelector((state)=>state.cart) //{cartArr}
   console.log(ctx)  //{cartArr:[], setcartArr:function}
+
+  let dispatch = useDispatch();
   return (
     <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 shadow-sm backdrop-blur-md">
 
@@ -57,15 +60,19 @@ const Navbar = () => {
             About
           </Link>
 
+          <button onClick={()=>dispatch(logutUser())} className="flex h-10 w-10 items-center justify-center rounded-lg text-xl hover:bg-gray-100">
+            Logout
+          </button>
+
         </div>
 
         {/* ================= RIGHT SIDE ================= */}
         <div className="flex items-center gap-2">
 
           {/* Login */}
-          <button className="hidden rounded-lg px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 sm:block">
+          <Link to="/login" className="hidden rounded-lg px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 sm:block">
             Login
-          </button>
+          </Link>
 
           {/* Cart */}
           <Link to={'/cart'} className="relative flex h-10 w-10 items-center justify-center rounded-lg text-xl transition hover:bg-gray-100">
@@ -76,11 +83,13 @@ const Navbar = () => {
               {ctx.cartArr.length}
             </span>
           </Link>
+          
 
           {/* Mobile Menu */}
           <button className="flex h-10 w-10 items-center justify-center rounded-lg text-xl hover:bg-gray-100 md:hidden">
             ☰
           </button>
+          
 
         </div>
 

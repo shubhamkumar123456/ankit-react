@@ -58,6 +58,8 @@ import { SignIn, SignUp } from '@clerk/clerk-react'
 import { useForm } from "react-hook-form"
 import { data, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import {useDispatch} from 'react-redux'
+import { loggedInUser } from '../store/userSlice';
 
 const LoginPage = () => {
     const {register, handleSubmit,formState: { errors },} = useForm();
@@ -65,16 +67,17 @@ const LoginPage = () => {
     let database = JSON.parse(localStorage.getItem('DatabaseSignup')) || []
     console.log(database) // [{}, {}, {}, {}..]
 
-    let navigate = useNavigate()
+    let navigate = useNavigate();
+    let dispatch = useDispatch()
 
     function onSubmit(obj){
-        console.log(obj)
+        console.log(obj)   //{email, password}
         
         let find = database.find((val)=>val.email === obj.email);//{name, email,password}
         if(find){
             if(find.password === obj.password){
                 toast.success("login successfully",{position:"top-center"})
-                  navigate('/')
+                  dispatch(loggedInUser(obj))
             }
             else{
                 toast.error("wrong password",{position:"top-center"});
